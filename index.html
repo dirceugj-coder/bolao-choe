@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bolão CHOE 2026</title>
+<meta name="claude:search" content="Página de bolão da Mega da Virada de uma turma de curso, com 14 jogos de seis dezenas e jogos extras de sete e oito dezenas. Mostra um volante de 1 a 60 com as dezenas marcadas, o significado de cada número, a frequência nos sorteios anteriores da Mega da Virada e uma lista para marcar quem pagou. Lembra um volante de loteria preenchido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, festivo mas organizado: bolão da turma
+   IDEA o volante da Mega-Sena preenchido à caneta, com a faixa vermelha do CBMSC
+   PICTURE volante 1–60 em grade; cada dezena mostra em quantos jogos entra, as do CHOE com marca vermelha
+   COLOUR papel branco, verde volante #0a7a4b, vermelho bombeiro #c8102e, tinta quase preta
+   TYPE Archivo Narrow 700 para números e títulos + Archivo
+   LAYOUT título e resumo em cima; volante largo; jogos em grade; significados; pagamentos. Telefone: tudo empilhado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1512);--ink:light-dark(#14181a,#eef2ef);--mut:light-dark(#5b6560,#a3afa8);--vd:light-dark(#0a7a4b,#3fc487);--vdt:light-dark(#e6f4ec,#14271e);--rd:light-dark(#c8102e,#ff5a6e);--rdt:light-dark(#fde8eb,#2d1418);--ln:light-dark(#d5ddd8,#2a3530);--pn:light-dark(#f6f8f7,#151d19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--rd);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font:700 clamp(34px,5vw,52px)/1.05 "Archivo Narrow",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.top p{margin:10px 0 0;max-width:60ch;opacity:.95}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi div{background:rgba(255,255,255,.14);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font:700 clamp(22px,3vw,30px)/1.1 "Archivo Narrow",sans-serif;white-space:nowrap}
+.kpi span{font-size:13px}
+h2{font:700 clamp(24px,3vw,32px)/1.1 "Archivo Narrow",sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.vol{border:2px solid var(--vd);border-radius:14px;padding:14px;background:var(--vdt)}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.n{position:relative;aspect-ratio:1.25;border:1.5px solid var(--vd);border-radius:8px;background:var(--bg);display:grid;place-items:center;font:700 clamp(14px,2vw,20px)/1 "Archivo Narrow",sans-serif;color:var(--vd);cursor:pointer}
+.n.on{background:var(--vd);color:#fff}
+.n.on.c3{box-shadow:inset 0 0 0 3px #ffffff55}
+.n.ch::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--rd);border:1.5px solid var(--bg)}
+.n i{position:absolute;bottom:2px;right:5px;font:600 11px/1 Archivo,sans-serif;opacity:.85;font-style:normal}
+.n.off{opacity:.45}
+.n.sel{outline:3px solid var(--rd);outline-offset:1px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mut)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--vd);display:inline-block}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--rd);display:inline-block}
+.info{margin-top:12px;min-height:48px;padding:10px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--ln);font-size:15px}
+.jogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.j{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;background:var(--pn)}
+.j h3{margin:0 0 8px;font:700 18px/1 "Archivo Narrow",sans-serif;display:flex;justify-content:space-between;align-items:center}
+.j h3 small{font:400 13px Archivo,sans-serif;color:var(--mut)}
+.bs{display:flex;gap:6px;flex-wrap:wrap}
+.b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--vd);color:#fff;font:700 16px/1 "Archivo Narrow",sans-serif;cursor:pointer;border:0}
+.b.ch{background:var(--rd)}
+.b.hl{outline:3px solid var(--ink);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+button.bt{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--vd);background:var(--bg);color:var(--vd);font:600 15px Archivo,sans-serif;cursor:pointer}
+button.bt.pri{background:var(--vd);color:#fff}
+button:focus-visible,.n:focus-visible,input:focus-visible{outline:3px solid var(--rd);outline-offset:2px}
+.msg{font-size:14px;color:var(--vd);align-self:center}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rd);color:#fff;font:700 14px "Archivo Narrow",sans-serif}
+.tag.v{background:var(--vd)}
+.pay{display:grid;gap:8px}
+.pr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--pn)}
+.pr input[type=text]{font:16px Archivo,sans-serif;border:0;background:transparent;color:var(--ink);padding:8px 4px;width:100%}
+.pr input[type=checkbox]{width:22px;height:22px;accent-color:var(--vd)}
+.pr .x{border:0;background:none;color:var(--mut);font-size:20px;width:40px;height:40px;cursor:pointer}
+.pr label{font-size:14px;color:var(--mut);white-space:nowrap}
+.tot{margin-top:12px;font-size:15px}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+.warn{background:var(--rdt);border-left:0;border-radius:10px;padding:12px 16px;font-size:15px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{gap:4px}.n i{display:none}.n.ch::after{width:6px;height:6px;top:3px;right:3px}.b{width:36px;height:36px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<div><h1>Bolão CHOE 2026 · Mega da Virada</h1>
+<p>14 jogos de 6 dezenas com os números do curso e da formatura, misturados às dezenas que mais saíram na Virada desde 2009.</p></div>
+<div class="kpi">
+<div><b>14</b><span>jogos</span></div>
+<div><b id="kd">38</b><span>dezenas usadas</span></div>
+<div><b>R$ 84</b><span>14 jogos de 6*</span></div>
+</div></div></header>
+
+<section class="band"><div class="wrap">
+<h2>O volante da turma</h2>
+<p class="sub">Verde: dezena que está nos jogos, com o número de jogos no canto. Ponto vermelho: número do CHOE. Toque numa dezena para ver o significado e destacar os jogos em que ela aparece.</p>
+<div class="vol"><div class="grid" id="g"></div>
+<div class="leg"><span><i class="sw" style="background:var(--vd)"></i>nos jogos</span><span><i class="sw"></i>fora dos jogos</span><span><i class="dot"></i>número do CHOE</span></div>
+<div class="info" id="info" aria-live="polite">Toque numa dezena.</div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Os 14 jogos</h2>
+<p class="sub">Bolas vermelhas são números do CHOE. Dois jogos quaisquer repetem no máximo 2 dezenas.</p>
+<div class="tools"><button class="bt pri" id="cp">Copiar jogos para o WhatsApp</button><span class="msg" id="cpm"></span></div>
+<div class="jogos" id="js"></div>
+<h2 style="margin-top:32px">Jogos extras de 7 e 8 dezenas</h2>
+<p class="sub">Pelo mesmo valor, a chance da sena é a mesma das apostas simples; a vantagem é ganhar várias quinas e quadras juntas se a sena sair dentro do jogo.</p>
+<div class="jogos" id="jx"></div>
+<div class="tbl" style="margin-top:18px"><table><thead><tr><th>Opção</th><th>Apostas de 6</th><th>Custo*</th><th>Chance da sena</th></tr></thead><tbody>
+<tr><td>14 jogos de 6</td><td class="num">14</td><td class="num">R$ 84</td><td class="num">1 em 3,6 milhões</td></tr>
+<tr><td>Jogo de 7</td><td class="num">7</td><td class="num">R$ 42</td><td class="num">1 em 7,2 milhões</td></tr>
+<tr><td>Jogo de 8</td><td class="num">28</td><td class="num">R$ 168</td><td class="num">1 em 1,8 milhão</td></tr>
+<tr><td><b>14 jogos + jogo de 8</b></td><td class="num">42</td><td class="num"><b>R$ 252</b></td><td class="num">1 em 1,2 milhão</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" style="background:var(--pn)"><div class="wrap two">
+<div><h2>O que cada número significa</h2>
+<p class="sub">Fontes: Edital 006-2026/DP/CBMSC, o artigo de pesquisa da turma e a data da formatura. Frequência: 17 sorteios da Mega da Virada (2009–2025), resultados oficiais da Caixa.</p>
+<div class="tbl"><table><thead><tr><th>Dezena</th><th>Significado</th><th>Jogos</th><th>Na Virada</th></tr></thead><tbody id="tm"></tbody></table></div></div>
+<div><h2>As que mais saíram na Virada</h2>
+<p class="sub">Entram em mais jogos para dar peso ao histórico.</p>
+<div class="tbl"><table><thead><tr><th>Vezes</th><th>Dezenas</th></tr></thead><tbody>
+<tr><td class="num">5</td><td>10 · 33</td></tr>
+<tr><td class="num">4</td><td>05</td></tr>
+<tr><td class="num">3</td><td>03 · 17 · 20 · 32 · 34 · 36 · 41 · 56 · 58</td></tr>
+<tr><td class="num">0</td><td>07 · 08 · 26 · 28 · 39 · 44 · 54 · 60</td></tr>
+</tbody></table></div>
+<p class="warn" style="margin-top:18px">Cada sorteio é independente: o histórico e as datas dão identidade ao bolão, não aumentam a chance. Com 14 jogos simples, a chance da sena fica em torno de 1 em 3,6 milhões.</p>
+</div></div></section>
+
+<section class="band"><div class="wrap two">
+<div><h2>Quem pagou</h2>
+<p class="sub">Lista de controle do organizador. Fica salva só neste navegador; quem abrir em outro aparelho vê a lista vazia.</p>
+<div class="tools"><button class="bt" id="ad">Adicionar participante</button><button class="bt" id="cpp">Copiar lista</button><span class="msg" id="pm"></span></div>
+<div class="pay" id="pp"></div>
+<p class="tot" id="tt"></p></div>
+<div><h2>Antes de apostar</h2>
+<ul>
+<li>*R$ 6,00 é o último preço da aposta simples encontrado (concurso 2588, maio de 2023). Confirme o valor na lotérica.</li>
+<li>Registre os comprovantes e fotografe todos os bilhetes antes do sorteio.</li>
+<li>Divida o prêmio em partes iguais entre quem pagou até o fechamento.</li>
+<li>Para um bolão registrado, a lotérica oferece a modalidade oficial de bolão da Caixa.</li>
+</ul>
+<p class="note">Formatura: 30/04/2027. Sorteio da Mega da Virada: 31/12, confirme o horário no site da Caixa.</p></div>
+</div></section>
+
+<script>
+{
+const J=[[4,17,26,29,36,50],[3,10,26,27,38,41],[3,12,32,33,53,58],[20,27,33,41,42,55],[17,20,23,36,40,55],[10,17,19,26,31,37],[10,21,32,34,57,58],[4,15,19,23,33,34],[4,5,12,14,33,51],[5,6,17,24,31,34],[3,15,32,36,46,56],[5,10,20,30,50,59],[5,14,21,30,56,58],[24,30,35,36,41,56]];
+const V={10:5,33:5,5:4,3:3,17:3,20:3,32:3,34:3,36:3,41:3,56:3,58:3,1:2,2:2,4:2,11:2,12:2,18:2,21:2,22:2,24:2,29:2,35:2,37:2,38:2,40:2,42:2,46:2,50:2,51:2,53:2,57:2,59:2,6:1,9:1,13:1,14:1,15:1,16:1,19:1,23:1,25:1,27:1,30:1,31:1,43:1,45:1,47:1,48:1,49:1,52:1,55:1};
+const M={4:"Abril, mês da formatura · 4 horas de prova objetiva",6:"6 meses de curso",12:"Dezembro: banca do artigo e Virada",14:"14/07: aprovados dentro das vagas",15:"15 vagas do CHOE 2026",17:"17/04: fim das inscrições",19:"19 ex-comandantes no artigo",21:"21/07: início do CHOE",23:"23/03: abertura das inscrições",24:"24 meses mínimos na graduação",26:"26 matérias · centenário do CBMSC (1926–2026)",27:"2027: ano da formatura",30:"30/04: dia da formatura",31:"31/05: data da prova objetiva",36:"36 comandantes em exercício no artigo",50:"50 questões da prova objetiva",55:"55 respostas do questionário do artigo"};
+const p2=n=>String(n).padStart(2,"0");
+const cnt={};J.forEach(j=>j.forEach(n=>cnt[n]=(cnt[n]||0)+1));
+document.getElementById("kd").textContent=Object.keys(cnt).length;
+const g=document.getElementById("g"),info=document.getElementById("info"),js=document.getElementById("js");
+let sel=0;
+g.innerHTML=Array.from({length:60},(_,i)=>{const n=i+1,c=cnt[n]||0;return `<div class="n ${c?"on":"off"} ${M[n]?"ch":""}" tabindex="0" role="button" data-n="${n}" aria-label="Dezena ${n}">${p2(n)}${c?`<i>${c}</i>`:""}</div>`}).join("");
+const draw=()=>{js.innerHTML=J.map((j,i)=>`<div class="j"><h3>Jogo ${i+1}<small>${j.filter(n=>M[n]).length} do CHOE</small></h3><div class="bs">${j.map(n=>`<button class="b ${M[n]?"ch":""} ${n===sel?"hl":""}" data-n="${n}" aria-label="Dezena ${n}">${p2(n)}</button>`).join("")}</div></div>`).join("")};
+const pick=n=>{sel=sel===n?0:n;
+ g.querySelectorAll(".n").forEach(e=>e.classList.toggle("sel",+e.dataset.n===sel));draw();
+ if(!sel){info.textContent="Toque numa dezena.";return}
+ const em=J.map((j,i)=>j.includes(sel)?i+1:0).filter(Boolean);
+ info.textContent=`${p2(sel)} · ${M[sel]||"Dezena do histórico da Virada"} · saiu ${V[sel]||0} ${(V[sel]||0)===1?"vez":"vezes"} na Virada · `+(em.length?`está ${em.length===1?"no jogo":"nos jogos"} ${em.join(", ")}`:"fora dos jogos");};
+g.addEventListener("click",e=>{const t=e.target.closest(".n");if(t)pick(+t.dataset.n)});
+g.addEventListener("keydown",e=>{const t=e.target.closest(".n");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+t.dataset.n)}});
+js.addEventListener("click",e=>{const t=e.target.closest(".b");if(t)pick(+t.dataset.n)});
+draw();
+const X=[["Jogo de 7 dezenas","R$ 42",[5,10,17,26,30,33,36]],["Jogo de 8 dezenas","R$ 168",[4,5,10,17,26,30,33,36]]];
+document.getElementById("jx").innerHTML=X.map(([t,c,j])=>`<div class="j"><h3>${t}<small>${c}</small></h3><div class="bs">${j.map(n=>`<button class="b ${M[n]?"ch":""}" data-n="${n}" aria-label="Dezena ${n}">${p2(n)}</button>`).join("")}</div></div>`).join("");
+document.getElementById("jx").addEventListener("click",e=>{const t=e.target.closest(".b");if(t)pick(+t.dataset.n)});
+document.getElementById("tm").innerHTML=Object.keys(M).map(Number).sort((a,b)=>a-b).map(n=>`<tr><td><span class="tag">${p2(n)}</span></td><td>${M[n]}</td><td class="num">${cnt[n]||0}</td><td class="num">${V[n]||0}</td></tr>`).join("");
+const copy=async(txt,el)=>{try{await navigator.clipboard.writeText(txt);el.textContent="Copiado."}catch(_){el.textContent="Não foi possível copiar; selecione e copie manualmente."}setTimeout(()=>el.textContent="",3000)};
+document.getElementById("cp").addEventListener("click",()=>copy("Bolão CHOE 2026 · Mega da Virada\n"+J.map((j,i)=>`Jogo ${String(i+1).padStart(2," ")}: ${j.map(p2).join(" ")}`).join("\n")+"\n\nJogo de 7: 05 10 17 26 30 33 36\nJogo de 8: 04 05 10 17 26 30 33 36",document.getElementById("cpm")));
+const K="bolao-choe-2026-pagos";
+let P=[];try{P=JSON.parse(localStorage.getItem(K)||"[]")}catch(_){P=[]}
+if(!Array.isArray(P))P=[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(P))}catch(_){}};
+const pp=document.getElementById("pp"),tt=document.getElementById("tt");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const render=()=>{pp.innerHTML=P.length?P.map((p,i)=>`<div class="pr"><input type="checkbox" id="pg${i}" data-i="${i}" ${p.pg?"checked":""} aria-label="Pagou"><input type="text" id="pn${i}" data-i="${i}" value="${esc(p.n)}" placeholder="Nome" aria-label="Nome"><label for="pg${i}">${p.pg?"pagou":"pendente"}</label><button class="x" data-i="${i}" aria-label="Remover">×</button></div>`).join(""):`<p class="sub">Nenhum participante ainda. Toque em "Adicionar participante".</p>`;
+ const k=P.filter(p=>p.pg).length;tt.textContent=P.length?`${k} de ${P.length} pagaram.`:""};
+pp.addEventListener("change",e=>{const i=+e.target.dataset.i;if(e.target.type==="checkbox"){P[i].pg=e.target.checked;save();render()}});
+pp.addEventListener("input",e=>{if(e.target.type==="text"){P[+e.target.dataset.i].n=e.target.value;save()}});
+pp.addEventListener("click",e=>{const b=e.target.closest(".x");if(b){P.splice(+b.dataset.i,1);save();render()}});
+document.getElementById("ad").addEventListener("click",()=>{P.push({n:"",pg:false});save();render();const l=pp.querySelectorAll("input[type=text]");l[l.length-1]?.focus()});
+document.getElementById("cpp").addEventListener("click",()=>copy("Bolão CHOE 2026 · pagamentos\n"+P.map(p=>`${p.pg?"✔":"…"} ${p.n||"(sem nome)"}`).join("\n"),document.getElementById("pm")));
+render();
+}
+</script>
+</body>
+</html>
